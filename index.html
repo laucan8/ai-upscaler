@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Upscaler Foto — untuk Adobe Stock</title>
+  <meta name="description" content="Upscale foto AI 2×, 4×, atau ke 16 MP langsung di browser dengan Real-ESRGAN. Gratis, tanpa login, foto tidak pernah diunggah.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle">
+  <header class="site-header">
+    <h1>AI Upscaler Foto</h1>
+    <p class="tagline">Real-ESRGAN x4plus di browser Anda. Gratis, tanpa login, tanpa watermark. <strong>Foto tidak pernah meninggalkan perangkat Anda.</strong></p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title" class="sr-only">Pilih foto</h2>
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" class="sr-only-focusable" type="file" multiple accept="image/*">
+        <span class="dz-icon" aria-hidden="true">⬆</span>
+        <span class="dz-main">Seret &amp; lepas foto di sini</span>
+        <span class="dz-sub">atau klik / tekan Enter untuk memilih file (bisa banyak sekaligus)</span>
+      </label>
+
+      <div class="controls">
+        <div class="field">
+          <label for="scale-select">Mode</label>
+          <select id="scale-select">
+            <option value="2">2× (AI)</option>
+            <option value="4">4× (AI)</option>
+            <option value="16mp">Target 16 MP (Adobe Stock)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quality-input">Kualitas JPEG</label>
+          <input id="quality-input" type="number" min="50" max="100" step="1" value="95" inputmode="numeric">
+        </div>
+        <div class="field field-check">
+          <input id="color-check" type="checkbox" checked>
+          <label for="color-check">Pertahankan warna asli</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="start-btn" type="button" class="btn btn-primary" disabled>Mulai Upscale</button>
+        <button id="cancel-btn" type="button" class="btn" disabled>Batalkan</button>
+        <button id="clear-btn" type="button" class="btn btn-ghost" disabled>Kosongkan daftar</button>
+      </div>
+
+      <div class="progress-wrap" aria-hidden="false">
+        <progress id="progress-bar" max="100" value="0" aria-label="Progres keseluruhan"></progress>
+        <div class="progress-meta">
+          <span id="progress-text">0%</span>
+          <span>Waktu: <span id="elapsed">0:00</span></span>
+          <span id="eta"></span>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Pilih foto untuk mulai.</p>
+      <p id="engine-info" class="engine-info"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 id="results-title">Hasil</h2>
+        <button id="download-all-btn" type="button" class="btn btn-primary" disabled>Unduh semua (.zip)</button>
+      </div>
+      <ul id="results" class="results" aria-live="polite"></ul>
+      <p id="results-empty" class="muted">Belum ada file.</p>
+    </section>
+
+    <section class="panel howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">Cara pakai</h2>
+      <ol>
+        <li>Seret foto ke kotak di atas, atau klik untuk memilih (bisa banyak file).</li>
+        <li>Pilih mode: <strong>2×</strong>, <strong>4×</strong>, atau <strong>Target 16 MP</strong> (4000×4000 untuk persegi, 4899×3266 untuk 3:2, rasio lain tetap dijaga).</li>
+        <li>Klik <strong>Mulai Upscale</strong>. Pertama kali, model AI (±67 MB) diunduh sekali lalu disimpan di cache browser.</li>
+        <li>Tunggu sampai status <em>Selesai</em>, lalu klik <strong>Unduh</strong> per file atau <strong>Unduh semua (.zip)</strong>.</li>
+      </ol>
+      <p class="muted">Output: JPEG kualitas 95, sRGB, tanpa metadata, nama file <code>namaasli_upscaled.jpg</code>.
+        Jika model AI gagal dimuat, aplikasi otomatis memakai upscale kanvas berkualitas tinggi dan hasilnya diberi label <strong>fallback (non-AI)</strong>.
+        Tercepat di Chrome/Edge/Safari terbaru dengan WebGPU; tanpa GPU (mode CPU) prosesnya bisa sangat lama.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Model: <a href="https://github.com/xinntao/Real-ESRGAN" rel="noopener">Real-ESRGAN</a> (BSD-3-Clause) · Runtime: <a href="https://onnxruntime.ai/" rel="noopener">ONNX Runtime Web</a> · Semua proses 100% di perangkat Anda.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

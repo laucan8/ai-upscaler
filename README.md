@@ -112,7 +112,33 @@ Emulasi GPU software (SwiftShader/llvmpipe) dilewati karena lebih lambat dari WA
 
 ## Hasil uji
 
-_(diisi setelah verifikasi — lihat bagian bawah)_
+Diuji 3 Des 2026 langsung terhadap situs live ini (GitHub Pages + CDN), di Chrome 158 headless pada server Linux
+2 core **tanpa GPU**. Aplikasi otomatis melewati WebGPU/WebGL emulasi software (SwiftShader/llvmpipe) dan memakai
+CPU/WASM 1 thread. Dua uji berjalan paralel, berbagi CPU yang sama. Foto uji: foto makanan (Pexels) dan lanskap
+(Unsplash, berprofil Adobe RGB). Foto uji tidak disertakan di repo.
+
+| Mode | Input | Output | Waktu (CPU, tanpa GPU) |
+|---|---|---|---|
+| 2× | 1024×1024 | 2048×2048 · 1,18 MB | 28 m 47 d (64 tile, ±27 dtk/tile) |
+| Target 16 MP | 1024×1024 | 4000×4000 · 3,23 MB | 28 m 57 d |
+| Target 16 MP | 960×640 (3:2, Adobe RGB) | 4899×3266 · 3,13 MB | 16 m 34 d |
+
+- **Dimensi** tepat untuk ketiganya; metode `ai`, tanpa fallback.
+- **JPEG**: tabel kuantisasi persis IJG Q95, baseline, subsampling 4:2:0, hanya segmen JFIF, **tanpa EXIF/ICC/XMP**.
+- **ZIP**: berisi semua file, identik byte-per-byte dengan unduhan satuan.
+- **Warna** (output dikecilkan kembali ke ukuran asli, dibandingkan di CIELAB): ΔE76 rata-rata 1,6–1,9, bias rata-rata
+  |Δa|, |Δb| ≤ 0,07 dan |ΔL| ≤ 0,7, artinya tidak ada pergeseran warna. Foto berprofil Adobe RGB dikonversi benar ke sRGB.
+- **Ketajaman** vs upscale bikubik biasa: variansi Laplacian 4×–29× lebih tinggi, gradien rata-rata +11% s/d +107%.
+  Secara visual butir/tekstur jauh lebih tegas. Ciri Real-ESRGAN: tekstur halus berulang (mis. anyaman) cenderung dihaluskan.
+- **Tiling**: output ber-tile vs inferensi satu frame penuh = 45,3 dB, setara dengan noise JPEG Q95 saja (45,3 dB);
+  garis sambungan tidak terdeteksi.
+- **Fallback**: saat CDN tidak bisa dijangkau, foto tetap selesai (±1 dtk) dengan label *fallback (non-AI)* dan alasan tertulis.
+- **Waktu dengan GPU belum diukur** (server uji tidak punya GPU). Perkiraan kasar, *belum terverifikasi*: foto 1024×1024
+  butuh ±50 TFLOP; GPU laptop modern lewat WebGPU kemungkinan di kisaran 1–3 menit. Aplikasi menampilkan mesin yang
+  dipakai (WebGPU/WebGL/CPU) dan waktu nyata di layar.
+
+Catatan deploy repo ini: GitHub Pages aktif dari branch **`gh-pages`** (root). Setiap perubahan di `main` perlu juga
+di-push ke `gh-pages` (`git push origin main:gh-pages`), atau ubah sumber Pages ke `main` di Settings → Pages.
 
 ## Struktur repo
 
